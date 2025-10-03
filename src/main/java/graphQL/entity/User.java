@@ -3,6 +3,7 @@ package graphQL.entity;
 import java.util.List;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 
 @Entity
@@ -14,20 +15,31 @@ import lombok.*;
 public class User {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
+	private int id;
 
+
+	@NotBlank
 	private String fullname;
 
-	@Column(unique = true, nullable = false)
+
+	@NotBlank
 	private String username;
+
+
+	@NotBlank
 	private String password;
+
+
+	@Email
 	private String email;
+
+
 	private String phone;
+
+
+	@Pattern(regexp = "^(Admin|User)$")
 	private String role;
+
+
 	private String avatar;
-	
-	@OneToMany(mappedBy = "user")
-	@ToString.Exclude
-	@EqualsAndHashCode.Exclude
-	private List<Product> products;
 }

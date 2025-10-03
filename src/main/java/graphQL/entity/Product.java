@@ -1,6 +1,10 @@
 package graphQL.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.PositiveOrZero;
+import jakarta.validation.constraints.Size;
 import lombok.*;
 
 @Entity
@@ -10,33 +14,33 @@ import lombok.*;
 @AllArgsConstructor
 @Builder
 public class Product {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
 
-    private String title;
-    private Integer quantity;
 
-    @Column(name = "description", columnDefinition = "TEXT")
-    private String desc;
+	@NotBlank
+	private String title;
 
-    private float price;
 
-    @ManyToOne
-    @JoinColumn(name = "user_id")
-    private User user;
+	@Min(0)
+	private int quantity;
 
-    @ManyToOne
-    @JoinColumn(name = "category_id")
-    private Category category;
 
-	public void setPrice(Double price2) {
-		// TODO Auto-generated method stub
-		
-	}
+	@Size(max = 1000)
+	private String desc;
 
-	public void setPrice(float price2) {
-		// TODO Auto-generated method stub
-		
-	}
+
+	@PositiveOrZero
+	private float price;
+
+
+	@ManyToOne
+	@JoinColumn(name = "user_id")
+	private User user;
+
+
+	@ManyToOne
+	@JoinColumn(name = "category_id")
+	private Category category;
 }
